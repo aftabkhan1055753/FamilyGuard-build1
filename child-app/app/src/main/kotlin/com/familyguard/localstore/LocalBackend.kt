@@ -51,6 +51,9 @@ class DocumentReference {
 }
 
 class DocumentSnapshot {
+    val id: String = "local"
+    val reference: DocumentReference get() = DocumentReference()
+
     fun getString(field: String): String? = null
     fun getDouble(field: String): Double? = null
     fun getLong(field: String): Long? = null
