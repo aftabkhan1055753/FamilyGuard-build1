@@ -6,6 +6,7 @@
     <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION"/>
     <uses-permission android:name="android.permission.CAMERA"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
@@ -28,6 +29,7 @@
     <application
         android:label="FamilyGuard Child"
         android:icon="@mipmap/ic_launcher"
+        android:theme="@style/Theme.FamilyGuard"
         android:allowBackup="false">
 
         <activity android:name=".MainActivity" android:exported="true">
@@ -37,9 +39,14 @@
             </intent-filter>
         </activity>
 
-        <!-- Foreground monitoring service: shows the required persistent notification -->
+        <!-- Foreground monitoring service: shows the required persistent notification.
+             Uses "dataSync" since this service only posts the notification and does
+             not itself touch the camera or screen - those are separate, short-lived
+             foreground services (see ScreenMirrorStreamer / RemoteCameraStreamer)
+             that should declare their own "mediaProjection" / "camera" types and only
+             start once the relevant permission has actually been granted. -->
         <service android:name=".MonitoringForegroundService"
-            android:foregroundServiceType="camera|mediaProjection"
+            android:foregroundServiceType="dataSync"
             android:exported="false"/>
 
         <!-- Required receivers to qualify as default SMS app -->

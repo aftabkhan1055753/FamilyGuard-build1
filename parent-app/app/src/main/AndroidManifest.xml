@@ -6,6 +6,7 @@
     <application
         android:label="FamilyGuard Parent"
         android:icon="@mipmap/ic_launcher"
+        android:theme="@style/Theme.FamilyGuard"
         android:allowBackup="false">
 
         <activity android:name=".ui.MainActivity" android:exported="true">
